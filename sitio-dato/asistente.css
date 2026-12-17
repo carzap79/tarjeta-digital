@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Data Tools S.A.S · Dato guía (asistente de preguntas frecuentes)
+   Usa las variables de color, la caja .pg de los stickers y las notas a mano
+   que ya están en estilos.css.
+   ========================================================================== */
+
+.as { position: fixed; right: 20px; bottom: 16px; z-index: 80; font-size: 1rem; }
+
+/* El pie deja espacio para que el botón no tape los enlaces */
+.pie { padding-bottom: 104px; }
+
+/* ------------------------------------------------------------- botón */
+.as__lanzador {
+  display: flex; align-items: flex-end; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+.as__lanzador-texto {
+  margin: 0 -12px 18px 0; padding: .78em 1.55em .6em 1.1em; white-space: nowrap;
+  font: 700 1rem/1.1 var(--fuente); color: #fff; background: var(--azul);
+  border: 3px solid var(--azul); border-radius: 12px; box-shadow: inset 0 0 0 2px #fff, 0 10px 16px -8px rgba(19, 37, 75, .5);
+  transition: background-color .15s, border-color .15s;
+}
+.as__lanzador:hover .as__lanzador-texto { background: var(--tinta); border-color: var(--tinta); }
+.as__lanzador-dato { z-index: 1; width: 94px; transform: rotate(4deg); filter: var(--sombra-pegatina); transition: transform .2s; }
+.as__lanzador:hover .as__lanzador-dato { transform: rotate(-3deg) translateY(-4px); }
+.as--abierto .as__lanzador, .as--abierto .as__nota { display: none; }
+
+.as__nota {
+  position: absolute; right: 84px; bottom: 162px; white-space: nowrap; transform: rotate(-5deg);
+  font-size: 1.25rem; pointer-events: none; opacity: 0; transition: opacity .35s;
+  text-shadow: 0 0 6px var(--papel), 0 0 6px var(--papel), 0 0 6px var(--papel);
+}
+.as__nota.es-visible { opacity: 1; }
+.as__nota .trazo { width: 34px; left: 70%; top: 100%; margin-top: 2px; }
+
+/* ------------------------------------------------------------- panel */
+.as__panel {
+  position: relative; display: flex; flex-direction: column;
+  width: 396px; max-width: calc(100vw - 24px); height: min(640px, calc(100vh - 128px));
+  background: #fff; border: 1.5px solid var(--tinta); border-radius: 14px;
+  box-shadow: 0 30px 50px -18px rgba(13, 30, 61, .5), 0 3px 0 rgba(19, 37, 75, .18);
+}
+.as__panel[hidden] { display: none; }
+.as__panel:focus { outline: none; }
+
+.as__cab {
+  position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 76px;
+  padding: 12px 12px 9px 116px; background: var(--tinta); color: #fff; border-radius: 12px 12px 0 0;
+}
+.as__avatar { position: absolute; z-index: 2; left: 12px; bottom: -10px; width: 92px; transform: rotate(-4deg); filter: drop-shadow(0 8px 8px rgba(3, 14, 34, .45)); }
+.as__titulo { flex: 1; min-width: 0; line-height: 1.2; }
+.as__titulo strong { display: block; font-size: 1.4rem; font-weight: 900; letter-spacing: -.01em; }
+.as__titulo span { display: block; margin-top: 2px; font-size: .8rem; color: #cfdff2; }
+.as__voz, .as__cerrar {
+  flex: none; font: 700 .82rem/1 var(--fuente); color: #fff; background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 9px; cursor: pointer;
+}
+.as__voz { display: inline-flex; align-items: center; gap: 6px; padding: 8px 9px 6px; }
+.as__voz svg { margin-top: -2px; }
+.as__voz[aria-pressed="true"] { background: var(--amarillo); border-color: var(--amarillo); color: #101216; }
+.as__voz[hidden] { display: none; }
+.as__cerrar { width: 34px; height: 34px; padding: 0 0 1px; font-size: 1.35rem; }
+.as__voz:hover, .as__cerrar:hover { border-color: #fff; background: rgba(255, 255, 255, .14); }
+.as__voz[aria-pressed="true"]:hover { background: #ffd92e; }
+
+.as__ondas { display: none; align-items: center; gap: 2px; height: 12px; }
+.as__ondas i { width: 2.5px; height: 12px; border-radius: 2px; background: currentColor; transform: scaleY(.35); }
+.as--hablando .as__ondas { display: inline-flex; }
+
+.as__charla {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth;
+  display: flex; flex-direction: column; gap: 10px; padding: 24px 14px 12px;
+  background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.as__msj { max-width: 88%; margin: 0; padding: 10px 13px 8px; border-radius: 12px; font-size: .97rem; line-height: 1.45; overflow-wrap: anywhere; }
+.as__msj p { margin: 0; }
+.as__msj--dato { align-self: flex-start; background: #fff; color: var(--texto); border: 1.5px solid var(--tinta); border-bottom-left-radius: 3px; }
+.as__msj--yo { align-self: flex-end; background: var(--azul); color: #fff; border-bottom-right-radius: 3px; }
+.as__acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.as__accion {
+  font: 700 .85rem/1.2 var(--fuente); color: var(--azul); background: #fff; text-decoration: none;
+  border: 1.5px solid var(--azul); border-radius: 8px; padding: .52em .72em .36em;
+}
+.as__accion:hover { background: var(--azul); color: #fff; }
+.as__escribe { display: inline-flex; gap: 5px; padding: 14px 14px 12px; }
+.as__escribe i { width: 7px; height: 7px; border-radius: 50%; background: var(--tinta); opacity: .3; }
+
+.as__sugeridas { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px; }
+.as__chip {
+  font: 600 .85rem/1.2 var(--fuente); color: var(--tinta); background: #fff; cursor: pointer;
+  border: 1.5px solid var(--tinta); border-radius: 8px; padding: .52em .72em .36em;
+}
+.as__chip:hover { background: var(--tinta); color: #fff; }
+
+.as__form { flex: none; display: flex; gap: 8px; padding: 10px 14px 6px; background: #fff; border-top: 1px solid var(--linea); }
+.as__form input {
+  flex: 1; min-width: 0; font: 400 1rem/1.3 var(--fuente); color: var(--texto); background: #fff;
+  border: 1.5px solid var(--tinta); border-radius: 10px; padding: 10px 12px 7px;
+}
+.as__form input::placeholder { color: var(--gris); }
+.as__form button {
+  flex: none; font: 700 .92rem/1 var(--fuente); color: #fff; background: var(--azul); cursor: pointer;
+  border: 3px solid var(--azul); border-radius: 10px; box-shadow: inset 0 0 0 1.5px #fff; padding: 2px 14px 0;
+}
+.as__form button:hover { background: var(--tinta); border-color: var(--tinta); }
+.as__pie { flex: none; margin: 0; padding: 0 14px 10px; font-size: .74rem; color: var(--gris); background: #fff; border-radius: 0 0 12px 12px; }
+
+/* ------------------------------------------------------------- movimiento */
+@keyframes as-entrar { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes as-hablar { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-1deg) translateY(-4px); } }
+@keyframes as-onda { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes as-punto { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .as__panel:not([hidden]) { animation: as-entrar .22s ease-out; }
+  .as--hablando .as__avatar { animation: as-hablar .5s ease-in-out infinite; }
+  .as--hablando .as__ondas i { animation: as-onda .55s ease-in-out infinite; }
+  .as--hablando .as__ondas i:nth-child(2) { animation-delay: .12s; }
+  .as--hablando .as__ondas i:nth-child(3) { animation-delay: .24s; }
+  .as__escribe i { animation: as-punto 1s ease-in-out infinite; }
+  .as__escribe i:nth-child(2) { animation-delay: .16s; }
+  .as__escribe i:nth-child(3) { animation-delay: .32s; }
+}
+
+/* ------------------------------------------------------------- pantallas pequeñas */
+@media (max-width: 560px) {
+  .as { right: 10px; bottom: 10px; }
+  .as--abierto { left: 10px; }
+  .as__panel { width: 100%; max-width: none; height: min(78vh, 620px); }
+  .as__lanzador-dato { width: 70px; }
+  .as__lanzador-texto { margin-bottom: 14px; font-size: .92rem; }
+  .as--bajo .as__lanzador-texto { display: none; }
+  .as__nota { display: none; }
+  .as__cab { padding-left: 104px; }
+  .as__avatar { width: 82px; left: 10px; }
+  .as__titulo span { font-size: .76rem; }
+  .pie { padding-bottom: 92px; }
+}
+
+@media print { .as { display: none; } }
