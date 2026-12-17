@@ -73,9 +73,9 @@
     },
     clientes: {
       pregunta: '¿Con qué entidades trabajan?',
-      claves: ['cliente*', 'entidad*', 'con quien trabajan', 'quienes confian', 'experiencia', 'trayectoria', 'cundinamarca', 'cartagena', 'chia', 'callao', 'peru', 'ecuador', 'referencia*', 'paises', 'pais'],
+      claves: ['cliente*', 'entidad*', 'con quien trabajan', 'quienes confian', 'experiencia', 'trayectoria', 'cundinamarca', 'cartagena', 'chia', 'callao', 'peru', 'ecuador', 'guayaquil', 'filial*', 'referencia*', 'paises', 'pais'],
       pose: 'tablero',
-      texto: 'Trabajamos con organismos de tránsito como la Secretaría de Transporte y Movilidad de Cundinamarca, la Secretaría Distrital de Movilidad de Bogotá, el Departamento Administrativo de Tránsito y Transporte de Cartagena, la Secretaría de Tránsito de Chía y la Municipalidad Provincial del Callao, en Perú.',
+      texto: 'Trabajamos con organismos de tránsito como la Secretaría de Transporte y Movilidad de Cundinamarca, la Secretaría Distrital de Movilidad de Bogotá, el Departamento Administrativo de Tránsito y Transporte de Cartagena, la Secretaría de Tránsito de Chía y la Municipalidad Provincial del Callao, en Perú. En Ecuador operamos con filial propia en Guayaquil.',
       ir: ['#entidades', 'Ver las entidades'],
       sigue: ['caso', 'sectores', 'empezar']
     },
