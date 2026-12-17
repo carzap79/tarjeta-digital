@@ -9,26 +9,30 @@ https://carzap79.github.io/tarjeta-digital/sitio/
 
 ## Archivos
 
-| Archivo            | Contenido                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| `index.html`       | La página completa: textos, secciones y enlaces                            |
-| `estilos.css`      | Colores, tipografía, cuadrícula y componentes                              |
-| `guion.js`         | Menú en pantallas pequeñas y recorrido de la ruta del trámite              |
-| `fuentes-1.css`    | Tipografía Overpass (títulos y texto), incluida dentro del archivo         |
-| `fuentes-2.css`    | Tipografías Overpass Mono (placas y datos) y Architects Daughter (notas)   |
-| `img/`             | Logo oficial y stickers de Dato (la imagen de portada va en dos mitades: `dato-saluda-a.svg` y `dato-saluda-b.svg`) |
+| Archivo        | Contenido                                                                                   |
+|----------------|---------------------------------------------------------------------------------------------|
+| `index.html`   | La página completa: textos, secciones y enlaces                                              |
+| `estilos.css`  | Colores, tipografía, cuadrícula y componentes                                                |
+| `recortes.css` | Contorno de cada sticker de Dato (lo recorta por el borde blanco y lo encuadra en su caja)   |
+| `guion.js`     | Menú en pantallas pequeñas y recorrido de la ruta del trámite                                |
+
+## De dónde salen las imágenes y las tipografías
+
+- **Dato**: las 15 imágenes originales están publicadas en `web-datatools.pages.dev/assets/img/dato/` y el sitio
+  las toma de allí. Si esa página se da de baja, los stickers dejan de verse en este sitio.
+- **Logo**: `logo-circulo.png`, que ya está en la raíz de este repositorio.
+- **Tipografías**: Overpass, Overpass Mono y Architects Daughter, servidas por Google Fonts.
+
+Para que el sitio no dependa de la otra página, basta con subir las imágenes de Dato a una carpeta `img/`
+dentro de `sitio/` (en GitHub: **Add file → Upload files**) y cambiar en `index.html` el comienzo de cada ruta
+`https://web-datatools.pages.dev/assets/img/dato/` por `img/`. Los nombres de archivo y los recortes no cambian.
 
 ## Cómo cambiar los textos
 
 Todos los textos están en `index.html`, en español y sin plantillas. Cada sección empieza con un
-comentario que dice qué es (portada, ruta del trámite, productos, Dato, respaldo, preguntas, contacto).
-Basta con editar el texto entre las etiquetas y guardar; GitHub Pages publica el cambio en uno o dos minutos.
-
-## Imágenes
-
-Las imágenes de Dato y el logo están guardadas como archivos `.svg` que llevan la imagen dentro.
-Se hizo así para poder subirlas como texto. Si más adelante se quiere reemplazar una imagen, se puede
-subir un `.png` o `.webp` normal a la carpeta `img/` y cambiar la ruta en `index.html`.
+comentario que dice qué es (portada, entidades, ruta del trámite, productos, caso, Dato, otras operaciones,
+respaldo, preguntas, contacto). Basta con editar el texto entre las etiquetas y guardar; GitHub Pages publica
+el cambio en uno o dos minutos.
 
 ## Antes de pasar al dominio definitivo
 
@@ -36,7 +40,8 @@ subir un `.png` o `.webp` normal a la carpeta `img/` y cambiar la ruta en `index
 2. Quitar el aviso «Vista previa» del pie de página.
 3. Confirmar las cifras y los clientes que aparecen con nombre.
 4. Definir el correo o el formulario de contacto.
-5. Copiar la carpeta al servicio de publicación definitivo (por ejemplo Cloudflare Pages) y apuntar `www.datatools.com.co`.
+5. Subir las imágenes de Dato y el logo a la carpeta del sitio, como se explica arriba.
+6. Copiar la carpeta al servicio de publicación definitivo (por ejemplo Cloudflare Pages) y apuntar `www.datatools.com.co`.
 
 ## Origen del contenido
 
