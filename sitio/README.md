@@ -13,10 +13,10 @@ https://carzap79.github.io/tarjeta-digital/sitio/
 |--------------------|---------------------------------------------------------------------------|
 | `index.html`       | La página completa: textos, secciones y enlaces                            |
 | `estilos.css`      | Colores, tipografía, cuadrícula y componentes                              |
-| `guion.js`         | Recorrido de la ruta, fichas de producto y menú                            |
+| `guion.js`         | Menú en pantallas pequeñas y recorrido de la ruta del trámite              |
 | `fuentes-1.css`    | Tipografía Overpass (títulos y texto), incluida dentro del archivo         |
 | `fuentes-2.css`    | Tipografías Overpass Mono (placas y datos) y Architects Daughter (notas)   |
-| `img/`             | Logo oficial y stickers de Dato                                            |
+| `img/`             | Logo oficial y stickers de Dato (la imagen de portada va en dos mitades: `dato-saluda-a.svg` y `dato-saluda-b.svg`) |
 
 ## Cómo cambiar los textos
 
