@@ -424,6 +424,7 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
   .plano-fondo { margin: -44px -28px -32px -12px; }
   .glorieta { left: calc(50% - 8px); }
   .glorieta text { display: none; }
+  .nota--placa { display: none; }
   .cajetin { grid-template-columns: repeat(3, 1fr); }
   .cajetin div:nth-child(4) { border-left: 0; }
   .cajetin div:nth-child(n+4) { border-top: 1px solid var(--tinta); }
@@ -457,6 +458,7 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
   .portada__rejilla { grid-template-columns: 1fr; padding: 40px 22px 20px; gap: 8px; }
   .plano-fondo { grid-column: 1; grid-row: 2; margin: 0 -22px -20px; }
   .portada__figura { grid-column: 1; grid-row: 2; min-height: 0; padding: 28px 0 12px; width: 100%; max-width: 440px; justify-self: center; }
+  .nota--placa { display: block; }
   .glorieta { width: 560px; left: 50%; }
   .glorieta .cota { display: none; }
   .dato-heroe { height: min(104vw, 480px); }
