@@ -1,8 +1,8 @@
 /* ==========================================================================
    Data Tools S.A.S · hoja de estilos
    Idea visual: un plano de ingeniería sobre papel milimetrado, con la
-   rotulación de las señales viales (Overpass), la placa amarilla como único
-   acento cálido y notas a mano en lápiz rojo.
+   rotulación de las señales viales (Overpass), la placa amarilla como acento
+   cálido (las entidades van en placas de colores) y notas a mano en lápiz rojo.
    ========================================================================== */
 
 :root {
@@ -188,22 +188,34 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
 /* ============================================================= entidades */
 .entidades { padding-top: clamp(56px, 7vw, 96px); }
 .entidades__rejilla { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
-.senal-marco { position: relative; padding-bottom: 70px; }
-.senal-marco::before, .senal-marco::after {
-  content: ""; position: absolute; bottom: 0; width: 11px; height: 96px;
-  background: linear-gradient(90deg, #7f8a9b, #b4bcc8 45%, #747f90);
+
+/* Una placa por entidad, con los colores de las placas de vehículo. Sin clase de color es amarilla.
+   El texto se mide contra el ancho de la placa (cqi) para que llene igual en una, dos o tres columnas. */
+.placas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 26px; }
+.placa-entidad {
+  --fondo: var(--amarillo); --letra: #101216; --filete: rgba(16, 18, 22, .5); --canto: #b38d00;
+  --tornillo: radial-gradient(circle closest-side, #e3e7ec 0 36%, #3b4350 44% 80%, transparent 88%);
+  container-type: inline-size; aspect-ratio: 2.5 / 1;
+  display: grid; align-content: center; justify-items: center; text-align: center;
+  padding: 16px 16px 11px; color: var(--letra);
+  background:
+    var(--tornillo) left 11px top 11px / 10px 10px no-repeat, var(--tornillo) right 11px top 11px / 10px 10px no-repeat,
+    var(--tornillo) left 11px bottom 11px / 10px 10px no-repeat, var(--tornillo) right 11px bottom 11px / 10px 10px no-repeat,
+    var(--fondo);
+  border: 3px solid #101216; border-radius: 14px;
+  box-shadow: inset 0 0 0 3px var(--fondo), inset 0 0 0 4.5px var(--filete), 0 5px 0 var(--canto), 0 14px 14px -6px rgba(19, 37, 75, .35);
+  transform: rotate(var(--giro, 0deg));
 }
-.senal-marco::before { left: 17%; }
-.senal-marco::after { right: 17%; }
-.senal {
-  position: relative; z-index: 1; list-style: none; margin: 0; padding: 16px 34px 14px;
-  background: var(--verde-senal); color: #fff; border-radius: 22px;
-  box-shadow: inset 0 0 0 5px var(--verde-senal), inset 0 0 0 8.5px #fff, 0 16px 18px -10px rgba(19, 37, 75, .4);
-}
-.senal li { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 24px; align-items: baseline; padding: 15px 0 9px; border-bottom: 2px solid rgba(255, 255, 255, .45); }
-.senal li:last-child { border-bottom: 0; }
-.senal strong { font-weight: 800; font-size: 1.95rem; line-height: 1.05; letter-spacing: -.012em; }
-.senal span { font-weight: 500; font-size: 1.04rem; line-height: 1.25; }
+.placa-entidad--blanca { --fondo: #fcfcf8; --canto: #aab2be; }
+.placa-entidad--azul { --fondo: var(--azul); --letra: #fff; --filete: rgba(255, 255, 255, .9); --canto: #123f73; }
+.placa-entidad--verde { --fondo: var(--verde-senal); --letra: #fff; --filete: rgba(255, 255, 255, .9); --canto: #064631; }
+.placa-entidad:nth-child(3n+1) { --giro: -1deg; }
+.placa-entidad:nth-child(3n+2) { --giro: .8deg; }
+.placa-entidad:nth-child(3n) { --giro: -.4deg; }
+.placa-entidad:nth-child(4n) { --giro: 1.1deg; }
+.placa-entidad strong { font-weight: 800; font-size: 1.6rem; font-size: clamp(1.5rem, 12.6cqi, 2.6rem); line-height: 1; letter-spacing: -.018em; text-wrap: balance; }
+.placa-entidad span { margin-top: .5em; font-weight: 600; font-size: .85rem; font-size: clamp(.8rem, 5.1cqi, 1.12rem); line-height: 1.18; text-wrap: balance; }
+.placa-entidad small { margin-bottom: .55em; font-weight: 700; font-size: .68rem; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
 
 /* ============================================================= ruta */
 .ruta__intro { max-width: 47rem; margin-bottom: 64px; }
@@ -411,6 +423,8 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
   .dato-heroe:hover { animation: saludar .7s ease-in-out; }
   .pegatina, .cierre__dato, .caso__dato, .rumbo .pg, .preguntas__lado .pg { transition: transform .25s; }
   .pegatina:hover, .cierre__dato:hover, .caso__dato:hover, .rumbo .pg:hover, .preguntas__lado .pg:hover { transform: rotate(0) scale(1.04); }
+  .placa-entidad { transition: transform .2s; }
+  .placa-entidad:hover { transform: rotate(0) translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -428,7 +442,9 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
   .cajetin { grid-template-columns: repeat(3, 1fr); }
   .cajetin div:nth-child(4) { border-left: 0; }
   .cajetin div:nth-child(n+4) { border-top: 1px solid var(--tinta); }
-  .entidades__rejilla { gap: 48px; }
+  .entidades__rejilla { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .entidades__texto { max-width: 47rem; }
+  .placas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; }
   .principios ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .parada { grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 36px; }
   .fichas { gap: 32px; }
@@ -471,10 +487,8 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
   .cajetin div:nth-child(-n+2) { border-top: 0; }
   .cajetin div:nth-child(even) { border-left: 1px solid var(--tinta); }
 
-  .entidades__rejilla { grid-template-columns: 1fr; gap: 40px; }
-  .senal { padding: 12px 24px 10px; }
-  .senal li { grid-template-columns: 1fr; gap: 4px; padding: 13px 0 9px; }
-  .senal strong { font-size: 1.6rem; }
+  .entidades__rejilla { gap: 40px; }
+  .placas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
 
   .ruta__intro { margin-bottom: 44px; }
   .ruta__cuerpo { grid-template-columns: 58px minmax(0, 1fr); gap: 34px; }
@@ -546,6 +560,8 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
 
 @media (max-width: 560px) {
   .nota--placa { display: none; }
+  .placas { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .placa-entidad { aspect-ratio: 2.75 / 1; }
 }
 
 @media (max-width: 420px) {

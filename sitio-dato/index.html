@@ -120,20 +120,21 @@
 <!-- ============================================================ entidades -->
 <section class="seccion entidades" id="entidades">
   <div class="ancho entidades__rejilla">
-    <div>
+    <div class="entidades__texto">
       <h2>Organismos de tránsito que operan con nosotros</h2>
       <p class="entrada">Secretarías y departamentos de tránsito de Colombia y Perú trabajan todos los días con nuestras plataformas y nuestros equipos.</p>
-      <p>Lo que cambia de una entidad a otra es el alcance: en unas entregamos el software, en otras asumimos también la operación.</p>
+      <p>Lo que cambia de una entidad a otra es el alcance: en unas entregamos el software, en otras asumimos también la operación. En Ecuador operamos con filial propia en Guayaquil.</p>
     </div>
-    <div class="senal-marco">
-      <ul class="senal" aria-label="Entidades de tránsito">
-        <li><strong>Cundinamarca</strong><span>Secretaría de Transporte y Movilidad</span></li>
-        <li><strong>Bogotá D.C.</strong><span>Secretaría Distrital de Movilidad</span></li>
-        <li><strong>Cartagena</strong><span>Departamento Administrativo de Tránsito y Transporte</span></li>
-        <li><strong>Chía</strong><span>Secretaría de Tránsito</span></li>
-        <li><strong>Callao, Perú</strong><span>Municipalidad Provincial</span></li>
-      </ul>
-    </div>
+    <!-- Una placa por entidad. Sin clase de color la placa es amarilla; las demás la llevan terminada en blanca, azul o verde.
+         El nombre va corto para que llene la placa; el país, cuando no es Colombia, va arriba en la etiqueta small. -->
+    <ul class="placas" aria-label="Organismos de tránsito y filial de Data Tools">
+      <li class="placa-entidad"><strong>Cundinamarca</strong><span>Secretaría de Transporte y Movilidad</span></li>
+      <li class="placa-entidad placa-entidad--blanca"><strong>Bogotá D.C.</strong><span>Secretaría Distrital de Movilidad</span></li>
+      <li class="placa-entidad placa-entidad--azul"><strong>Cartagena</strong><span>Departamento Administrativo de Tránsito y Transporte</span></li>
+      <li class="placa-entidad placa-entidad--verde"><strong>Chía</strong><span>Secretaría de Tránsito</span></li>
+      <li class="placa-entidad"><small>Perú</small><strong>Callao</strong><span>Municipalidad Provincial</span></li>
+      <li class="placa-entidad placa-entidad--blanca"><small>Ecuador</small><strong>Guayaquil</strong><span>Filial de Data Tools</span></li>
+    </ul>
   </div>
 </section>
 
