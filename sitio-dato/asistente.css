@@ -55,13 +55,16 @@
   flex: none; font: 700 .82rem/1 var(--fuente); color: #fff; background: transparent;
   border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 9px; cursor: pointer;
 }
-.as__voz { display: inline-flex; align-items: center; gap: 6px; padding: 8px 9px 6px; }
+.as__voz { display: inline-flex; align-items: center; gap: 6px; padding: 8px 9px 6px; white-space: nowrap; }
 .as__voz svg { margin-top: -2px; }
-.as__voz[aria-pressed="true"] { background: var(--amarillo); border-color: var(--amarillo); color: #101216; }
+/* La voz viene activa: el botón amarillo la silencia; sin relleno y con la equis, está en silencio */
+.as__voz.es-activa { background: var(--amarillo); border-color: var(--amarillo); color: #101216; }
+.as__voz .as__v-no, .as__voz:not(.es-activa) .as__v-si { display: none; }
+.as__voz:not(.es-activa) .as__v-no { display: inline; }
 .as__voz[hidden] { display: none; }
 .as__cerrar { width: 34px; height: 34px; padding: 0 0 1px; font-size: 1.35rem; }
 .as__voz:hover, .as__cerrar:hover { border-color: #fff; background: rgba(255, 255, 255, .14); }
-.as__voz[aria-pressed="true"]:hover { background: #ffd92e; }
+.as__voz.es-activa:hover { background: #ffd92e; border-color: #ffd92e; }
 
 .as__ondas { display: none; align-items: center; gap: 2px; height: 12px; }
 .as__ondas i { width: 2.5px; height: 12px; border-radius: 2px; background: currentColor; transform: scaleY(.35); }
