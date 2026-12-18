@@ -357,6 +357,8 @@ h1 { font-size: clamp(2.5rem, 4.5vw, 4.05rem); line-height: 1.02; letter-spacing
 .sellos { list-style: none; margin: 8px 0 0; padding: 0; border-top: 6px solid var(--tinta); }
 .sellos li { padding: 17px 0 13px; border-bottom: 1px solid var(--linea); font-size: .98rem; line-height: 1.4; }
 .sellos strong { display: block; margin-bottom: 2px; font-size: 1.14rem; font-weight: 800; color: var(--tinta); }
+/* Nota a lápiz junto a una certificación que todavía está en proceso */
+.nota--sello { display: inline-block; margin-left: 8px; font-size: 1.2rem; font-weight: 400; line-height: 1; white-space: nowrap; transform: rotate(-3deg); }
 .rumbo { grid-column: 1 / -1; display: grid; grid-template-columns: 190px repeat(3, minmax(0, 1fr)); gap: 44px; align-items: start; border-top: 1.5px solid var(--tinta); padding-top: 44px; }
 .rumbo .pg { width: 190px; transform: rotate(-3deg); filter: var(--sombra-pegatina); }
 .rumbo h3 { font-size: 1.28rem; margin-bottom: 9px; }
