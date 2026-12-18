@@ -12,7 +12,9 @@ botón flotante. Sirve para comparar las dos opciones lado a lado.
 |-----------------|------------------------------------------------------------------------------------------------|
 | `asistente.js`  | Nuevo. El asistente completo: preguntas, respuestas, voz y cambio de sticker                    |
 | `asistente.css` | Nuevo. Aspecto del botón y del panel                                                            |
-| `index.html`    | Carga los dos archivos nuevos y agrega anclas a tres secciones (`entidades`, `caso`, `otras`)   |
+| `voz/`          | Nuevo. Las grabaciones de la voz de Dato (una por respuesta) y sus guiones en `voz/guiones.md`  |
+| `index.html`    | Carga los archivos nuevos, agrega anclas a tres secciones (`entidades`, `caso`, `otras`) y muestra las certificaciones ISO 9001:2015 e ISO/IEC 42001 (en camino) |
+| `estilos.css`   | Igual al de `sitio/` más la nota «en camino» de la certificación ISO/IEC 42001                  |
 | Los demás       | Iguales a los de `sitio/`                                                                       |
 
 ## Cómo funciona el asistente
@@ -22,8 +24,11 @@ y Dato escoge la que mejor coincide con las palabras de la pregunta. Cuando no e
 remite al PBX. Las preguntas sobre trámites personales (pagar un comparendo, consultar una licencia) tienen una
 respuesta propia que aclara que eso se hace con el organismo de tránsito.
 
-La voz es la del navegador del visitante. Está apagada al entrar y solo suena si la persona toca el botón «Voz».
-Suena distinta en cada equipo porque cada sistema trae sus propias voces en español.
+Dato habla desde que el visitante lo abre: el saludo y cada respuesta suenan con una voz masculina grabada, la
+misma en cualquier equipo. El botón «Voz» del panel la silencia, y esa elección dura lo que dure la visita. Los
+navegadores no dejan sonar nada antes del primer toque, así que la voz arranca al tocar a Dato y no al cargar la
+página. Si falta una grabación, lee el texto la voz del equipo del visitante. Los detalles están en
+`voz/guiones.md`.
 
 ## Cómo editar las respuestas
 
@@ -32,7 +37,7 @@ Abre `asistente.js` y busca `TEMAS`. Cada tema tiene:
 - `pregunta`: el texto del botón de pregunta sugerida.
 - `claves`: palabras o frases que activan el tema, en minúsculas y sin tildes. Un asterisco al final acepta
   terminaciones: `opera*` reconoce «opera», «operan» y «operación».
-- `texto`: lo que Dato responde.
+- `texto`: lo que Dato responde. Si lo cambias, hay que volver a grabar su archivo en `voz/`.
 - `voz` (opcional): cómo debe leerse en voz alta cuando el texto tiene direcciones o siglas.
 - `ir` (opcional): la sección de la página a la que lleva el botón de la respuesta.
 - `pose`: el sticker de Dato que acompaña la respuesta.

@@ -6,7 +6,11 @@
    Para cambiar una respuesta, edita su «texto».
    Para que reconozca la pregunta con otras palabras, agrega «claves»
    (en minúsculas y sin tildes; un asterisco al final acepta terminaciones: opera* = opera, operan, operación).
-   «factor» resta un poco de peso a los temas generales para que, en un empate, gane el más específico. */
+   «factor» resta un poco de peso a los temas generales para que, en un empate, gane el más específico.
+
+   Dato habla desde que lo abren. Cada respuesta tiene su grabación en voz/<clave>.mp3 (voz masculina,
+   español latino). Si cambias un «texto», hay que volver a grabar ese archivo; mientras tanto, o si la
+   grabación no carga, lo lee la voz del equipo del visitante. Ver voz/guiones.md. */
 (function () {
   'use strict';
 
@@ -57,11 +61,20 @@
     },
     seguridad: {
       pregunta: '¿Cómo cuidan la seguridad?',
-      claves: ['segur*', 'disponib*', 'iso', '27001', 'certifica*', 'datos personales', 'habeas data', 'continuidad', 'respaldo*', 'centro de datos', 'nube', 'caida*', 'se cae'],
+      claves: ['segur*', 'disponib*', 'datos personales', 'habeas data', 'continuidad', 'respaldo*', 'centro de datos', 'nube', 'caida*', 'se cae'],
       pose: 'analiza',
       texto: 'Un centro de operaciones vigila las plataformas día y noche, con respaldos, planes de continuidad, acceso por rol y trazabilidad de cada actuación. El sistema de gestión de seguridad de la información está certificado en ISO/IEC 27001:2022.',
       ir: ['#respaldo', 'Ver lo que nos respalda'],
-      sigue: ['operacion', 'clientes', 'empezar']
+      sigue: ['certificaciones', 'operacion', 'empezar']
+    },
+    certificaciones: {
+      pregunta: '¿Qué certificaciones tienen?',
+      claves: ['certifica*', 'iso', '27001', '9001', '42001', 'calidad', 'norma iso', 'normas iso', 'gobernanza', 'gobierno de la ia', 'sello*', 'acredita*'],
+      prioridad: 0.5,
+      pose: 'celebra',
+      texto: 'Estamos certificados en ISO/IEC 27001:2022, de seguridad de la información, y en ISO 9001:2015, de gestión de calidad. Y vamos encaminados a ISO/IEC 42001, la norma de gobernanza de la inteligencia artificial.',
+      ir: ['#respaldo', 'Ver lo que nos respalda'],
+      sigue: ['seguridad', 'dato', 'empezar']
     },
     dato: {
       pregunta: '¿Quién es Dato?',
@@ -135,7 +148,7 @@
       sigue: ['productos', 'caso', 'empezar']
     }
   };
-  var INICIO = ['hace', 'productos', 'integracion', 'operacion', 'seguridad', 'empezar'];
+  var INICIO = ['hace', 'productos', 'integracion', 'operacion', 'certificaciones', 'empezar'];
   var SALUDO = 'Hola, soy Dato. Te cuento qué hace Data Tools y te llevo a la parte de la página que te interese. Toca una pregunta o escribe la tuya.';
   var NO_SE = 'Esa no la tengo en mi lista todavía. Te puedo contar de nuestras plataformas, de la operación o de cómo empezar un proyecto. Y si prefieres hablar con una persona, el PBX es ' + CONMUTADOR + '.';
 
@@ -186,7 +199,7 @@
   }
 
   /* ------------------------------------------------------------ interfaz */
-  var ICONO_VOZ = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.2c1 .8 1 4.8 0 5.6M15.3 5c2.2 2 2.2 8 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var ICONO_VOZ = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path class="as__v-si" d="M13 7.2c1 .8 1 4.8 0 5.6M15.3 5c2.2 2 2.2 8 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="as__v-no" d="M13 7.6l4.8 4.8M17.8 7.6L13 12.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
   var nota = el('p', { 'class': 'nota as__nota', 'aria-hidden': 'true', html: '¿Dudas? Pregúntame.<svg class="trazo" viewBox="0 0 40 44"><path d="M6 4c14 6 22 18 22 34"/><path d="M18 28l10 10 8-12"/></svg>' });
   var lanzador = el('button', { 'class': 'as__lanzador', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'as-panel' }, [
@@ -194,7 +207,7 @@
     sticker('saluda', 'as__lanzador-dato')
   ]);
   var avatar = sticker('saluda', 'as__avatar');
-  var botonVoz = el('button', { 'class': 'as__voz', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Activar la voz de Dato', html: ICONO_VOZ + '<span class="as__voz-texto">Voz</span><span class="as__ondas" aria-hidden="true"><i></i><i></i><i></i></span>' });
+  var botonVoz = el('button', { 'class': 'as__voz es-activa', type: 'button', 'aria-label': 'Silenciar la voz de Dato', html: ICONO_VOZ + '<span class="as__voz-texto">Voz</span><span class="as__ondas" aria-hidden="true"><i></i><i></i><i></i></span>' });
   var botonCerrar = el('button', { 'class': 'as__cerrar', type: 'button', 'aria-label': 'Cerrar el asistente', text: '×' });
   var charla = el('div', { 'class': 'as__charla', role: 'log', 'aria-live': 'polite', 'aria-label': 'Conversación con Dato' });
   var sugeridas = el('div', { 'class': 'as__sugeridas', 'aria-label': 'Preguntas sugeridas' });
@@ -212,7 +225,7 @@
   var raiz = el('div', { 'class': 'as', id: 'asistente' }, [nota, lanzador, panel]);
   document.body.appendChild(raiz);
 
-  var iniciado = false, ultimo = '', fallos = 0, espera = null;
+  var iniciado = false, ultimo = null, fallos = 0, espera = null;
 
   function ponerPose(pose) {
     avatar.className = 'pg pg--' + pose + ' as__avatar';
@@ -224,7 +237,8 @@
     charla.appendChild(el('p', { 'class': 'as__msj as__msj--yo', text: texto }));
     alFinal();
   }
-  function mensajeDato(texto, tema) {
+  /* «clave» es el nombre de la grabación de esa respuesta: voz/<clave>.mp3 */
+  function mensajeDato(texto, tema, clave) {
     var caja = el('div', { 'class': 'as__msj as__msj--dato' }, [el('p', { text: texto })]);
     var acciones = [];
     if (tema && tema.ir) { acciones.push(el('a', { 'class': 'as__accion', href: tema.ir[0], text: tema.ir[1] })); }
@@ -232,8 +246,8 @@
     if (acciones.length) { caja.appendChild(el('div', { 'class': 'as__acciones' }, acciones)); }
     charla.appendChild(caja);
     alFinal();
-    ultimo = (tema && tema.voz) || texto;
-    decir(ultimo);
+    ultimo = { texto: (tema && tema.voz) || texto, clave: clave };
+    decir(ultimo.texto, ultimo.clave);
   }
   function ponerSugeridas(ids) {
     /* Las preguntas sugeridas van dentro de la conversación, debajo de la última respuesta */
@@ -254,6 +268,8 @@
     if (sugeridas.parentNode) { sugeridas.parentNode.removeChild(sugeridas); }
     mensajeMio(texto);
     callar();
+    var id = idDirecto || buscarTema(texto);
+    preparar(id || 'no-se');
     ponerPose('decide');
     var puntos = el('p', { 'class': 'as__msj as__msj--dato as__escribe', 'aria-label': 'Dato está escribiendo', html: '<i></i><i></i><i></i>' });
     charla.appendChild(puntos);
@@ -261,16 +277,15 @@
     window.clearTimeout(espera);
     espera = window.setTimeout(function () {
       if (puntos.parentNode) { puntos.parentNode.removeChild(puntos); }
-      var id = idDirecto || buscarTema(texto);
       if (id) {
         fallos = 0;
         ponerPose(TEMAS[id].pose);
-        mensajeDato(TEMAS[id].texto, TEMAS[id]);
+        mensajeDato(TEMAS[id].texto, TEMAS[id], id);
         ponerSugeridas(TEMAS[id].sigue || INICIO);
       } else {
         fallos += 1;
         ponerPose('duda');
-        mensajeDato(NO_SE, fallos > 1 ? { llamar: true, ir: ['#contacto', 'Ir a contacto'] } : null);
+        mensajeDato(NO_SE, fallos > 1 ? { llamar: true, ir: ['#contacto', 'Ir a contacto'] } : null, 'no-se');
         ponerSugeridas(INICIO);
       }
     }, 520);
@@ -281,9 +296,10 @@
     panel.hidden = false;
     lanzador.setAttribute('aria-expanded', 'true');
     nota.classList.remove('es-visible');
+    if (!voz.grabada) { preparar(); }
     if (!iniciado) {
       iniciado = true;
-      mensajeDato(SALUDO, null);
+      mensajeDato(SALUDO, null, 'bienvenida');
       ponerSugeridas(INICIO);
       ['decide', 'duda', 'idea'].forEach(function (p) { var i = new Image(); i.src = foto(p); });
     }
@@ -314,24 +330,43 @@
   });
 
   /* ------------------------------------------------------------ voz */
+  /* Dato habla desde que lo abren. Primero intenta la grabación de la respuesta (voz/<clave>.mp3: la misma
+     voz masculina en cualquier equipo). Si las grabaciones no están o una no carga, lee el texto la voz del
+     equipo del visitante, y ahí se prefiere una masculina cuando el equipo la trae. El visitante puede
+     silenciarlo con el botón «Voz»; esa elección dura lo que dure la visita. */
+  var GRABACIONES = 'voz/', EDICION = '1';
   var sintesis = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
-  var voz = { activa: false, elegida: null };
+  var audio = null;
+  try { audio = new window.Audio(); audio.preload = 'auto'; } catch (e) { audio = null; }
+  var voz = { activa: true, grabada: false, libre: false, pendiente: null, elegida: null, hombre: false };
+  try { voz.activa = window.sessionStorage.getItem('dt-dato-voz') !== '0'; } catch (e) { voz.activa = true; }
+
+  function clip(clave) { return GRABACIONES + clave + '.mp3?v=' + EDICION; }
+
+  /* Nombres de las voces masculinas en español que traen Windows, Edge, macOS, iOS y Android.
+     Las «robóticas» son voces sintéticas antiguas de Apple: se dejan como último recurso. */
+  var HOMBRE = /(?:^|[^a-záéíóúüñ])(gonzalo|jorge|alonso|[aá]lvaro|tom[aá]s|ra[uú]l|pablo|juan|carlos|diego|andr[eé]s|luis|rodrigo|emilio|lorenzo|mateo|federico|manuel|marcelo|mario|javier|roberto|v[ií]ctor|sebasti[aá]n|alex)(?![a-záéíóúüñ])|es-us-x-es[df]/i;
+  var ROBOTICA = /eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|eloquence|espeak/i;
 
   function elegirVoz() {
-    var orden = ['es-co', 'es-us', 'es-mx', 'es-419', 'es-pe', 'es-cl', 'es-ar', 'es-es'];
-    var mejor = null, mayor = -1;
+    var orden = ['es-co', 'es-mx', 'es-us', 'es-419', 'es-pe', 'es-cl', 'es-ar', 'es-es'];
+    var mejor = null, mayor = -1000, esHombre = false;
     (sintesis.getVoices() || []).forEach(function (v) {
       var idioma = String(v.lang || '').toLowerCase().replace('_', '-');
       if (idioma.indexOf('es') !== 0) { return; }
-      var lugar = orden.indexOf(idioma);
-      var puntos = (lugar === -1 ? 1 : 20 - lugar) + (/natural|online|google|neural/i.test(v.name) ? 30 : 0);
-      if (puntos > mayor) { mayor = puntos; mejor = v; }
+      var nombre = String(v.name || ''), lugar = orden.indexOf(idioma);
+      var robotica = ROBOTICA.test(nombre), hombre = !robotica && HOMBRE.test(nombre);
+      var puntos = (lugar === -1 ? 1 : 20 - lugar) + (/natural|online|google|neural|premium|enhanced/i.test(nombre) ? 30 : 0)
+        + (hombre ? 100 : 0) - (robotica ? 200 : 0);
+      if (puntos > mayor) { mayor = puntos; mejor = v; esHombre = hombre; }
     });
     voz.elegida = mejor;
+    voz.hombre = esHombre;
   }
   function paraVoz(t) {
     return t.replace(/7×24/g, 'siete por veinticuatro')
-      .replace(/ISO\/IEC 27001:2022/g, 'ISO veintisiete mil uno')
+      .replace(/ISO\/IEC 27001:2022/g, 'ISO veintisiete mil uno').replace(/ISO 9001:2015/g, 'ISO nueve mil uno')
+      .replace(/ISO\/IEC 42001/g, 'ISO cuarenta y dos mil uno')
       .replace(new RegExp(CONMUTADOR, 'g'), 'seis cero uno, dos cuarenta y cuatro, diecinueve, veintinueve')
       .replace(/15,07/g, 'quince coma cero siete')
       .replace(/\bRUNT\b/g, 'Runt').replace(/\bSIMIT\b/g, 'Simit').replace(/\bCiDi\b/g, 'Sidi')
@@ -339,34 +374,91 @@
   }
   function hablando(si) { raiz.classList.toggle('as--hablando', !!si); }
   function callar() {
+    voz.pendiente = null;
+    if (audio && !audio.paused) { audio.pause(); }
     if (sintesis) { sintesis.cancel(); }
     hablando(false);
   }
-  function decir(texto) {
-    if (!sintesis || !voz.activa || !texto) { return; }
-    sintesis.cancel();
+
+  /* Lectura con la voz del equipo: es la reserva cuando no hay grabación */
+  function leer(texto) {
+    if (!sintesis || !texto) { hablando(false); return; }
     var frases = (paraVoz(texto).match(/[^.!?]+[.!?]*/g) || [texto]).map(function (f) { return f.trim(); }).filter(Boolean);
     frases.forEach(function (frase, i) {
       var u = new window.SpeechSynthesisUtterance(frase);
       u.lang = voz.elegida ? voz.elegida.lang : 'es-CO';
       if (voz.elegida) { u.voice = voz.elegida; }
-      u.rate = 1;
-      u.pitch = 1.08;
+      u.rate = voz.hombre ? 0.98 : 1;
+      u.pitch = voz.hombre ? 0.95 : 1;
       u.onstart = function () { hablando(true); };
       if (i === frases.length - 1) { u.onend = u.onerror = function () { hablando(false); }; }
       sintesis.speak(u);
     });
   }
 
+  /* Se llama dentro de un toque del visitante. Deja el reproductor autorizado para sonar después sin otro
+     toque (los teléfonos lo exigen) y, si ya se sabe qué respuesta viene, la va cargando. */
+  function preparar(clave) {
+    if (!audio) { return; }
+    var ruta = (clave && voz.grabada && voz.activa) ? clip(clave) : '';
+    if (ruta && audio.getAttribute('src') !== ruta) { audio.setAttribute('src', ruta); }
+    if (ruta || !voz.libre) { try { audio.load(); } catch (e) { /* sin reproductor: lee la voz del equipo */ } }
+    voz.libre = true;
+  }
+
+  function decir(texto, clave) {
+    callar();
+    if (!voz.activa || !texto) { return; }
+    if (audio && voz.grabada && clave) {
+      var ruta = clip(clave);
+      if (audio.getAttribute('src') !== ruta) { audio.setAttribute('src', ruta); }
+      else if (audio.error) { leer(texto); return; }
+      else { try { audio.currentTime = 0; } catch (e) { /* todavía no carga: empieza desde el inicio */ } }
+      voz.pendiente = texto;
+      voz.libre = true;
+      var intento = audio.play();
+      if (intento && typeof intento.catch === 'function') { intento.catch(function () { /* la interrumpió otra respuesta */ }); }
+      return;
+    }
+    leer(texto);
+  }
+
+  function pintarVoz() {
+    botonVoz.classList.toggle('es-activa', voz.activa);
+    botonVoz.querySelector('.as__voz-texto').textContent = voz.activa ? 'Voz' : 'Sin voz';
+    botonVoz.setAttribute('aria-label', voz.activa ? 'Silenciar la voz de Dato' : 'Sin voz: activar la voz de Dato');
+    botonVoz.setAttribute('title', voz.activa ? 'Silenciar a Dato' : 'Activar la voz de Dato');
+  }
+
+  if (audio) {
+    audio.addEventListener('playing', function () { voz.pendiente = null; hablando(true); });
+    audio.addEventListener('ended', function () { hablando(false); });
+    audio.addEventListener('pause', function () { hablando(false); });
+    audio.addEventListener('error', function () {
+      var texto = voz.pendiente;
+      voz.pendiente = null;
+      hablando(false);
+      if (texto && voz.activa) { leer(texto); }
+    });
+    /* ¿Están las grabaciones en el servidor? Se pregunta una vez; si están, se adelanta la carga del saludo */
+    if (typeof window.fetch === 'function') {
+      window.fetch(clip('bienvenida'), { method: 'HEAD' }).then(function (r) {
+        voz.grabada = !!(r && r.ok);
+        if (voz.grabada && voz.activa && !iniciado) { audio.setAttribute('src', clip('bienvenida')); }
+      }).catch(function () { voz.grabada = false; });
+    }
+  }
   if (sintesis) {
     elegirVoz();
     if (typeof sintesis.addEventListener === 'function') { sintesis.addEventListener('voiceschanged', elegirVoz); }
+  }
+  if (audio || sintesis) {
+    pintarVoz();
     botonVoz.addEventListener('click', function () {
       voz.activa = !voz.activa;
-      botonVoz.setAttribute('aria-pressed', voz.activa ? 'true' : 'false');
-      botonVoz.querySelector('.as__voz-texto').textContent = voz.activa ? 'Voz activa' : 'Voz';
-      botonVoz.setAttribute('aria-label', voz.activa ? 'Silenciar a Dato' : 'Activar la voz de Dato');
-      if (voz.activa) { decir(ultimo || 'Listo. Te leo las respuestas.'); } else { callar(); }
+      try { window.sessionStorage.setItem('dt-dato-voz', voz.activa ? '1' : '0'); } catch (e) { /* sin almacenamiento: vale solo para esta página */ }
+      pintarVoz();
+      if (voz.activa && ultimo) { decir(ultimo.texto, ultimo.clave); } else { callar(); }
     });
     window.addEventListener('pagehide', callar);
   } else {
