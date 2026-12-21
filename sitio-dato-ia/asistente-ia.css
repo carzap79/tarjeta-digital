@@ -1,0 +1,29 @@
+/* Data Tools S.A.S · Dato, asistente virtual: lo que se suma a asistente.css
+   Dictado, y los movimientos de Dato (respira, salta al cambiar de postura, se mece al pensar,
+   se inclina al escuchar y sigue el cursor en la portada). */
+
+.as__form { align-items: stretch; }
+.as__mic {
+  flex: none; display: grid; place-items: center; width: 44px; padding: 0; cursor: pointer;
+  color: var(--tinta); background: #fff; border: 1.5px solid var(--tinta); border-radius: 10px;
+}
+.as__mic:hover { background: #eef3f9; }
+.as__mic.es-escuchando { color: #fff; background: var(--rojo); border-color: var(--rojo); }
+.as__mic[hidden] { display: none; }
+.as__form button[type="submit"]:disabled { opacity: .55; cursor: default; }
+.as__msj--dato p { white-space: pre-wrap; }
+
+/* La portada: Dato sigue el cursor sin tocar las animaciones que ya tiene */
+.dato-heroe { translate: var(--mx, 0px) var(--my, 0px); rotate: var(--mr, 0deg); transition: translate .7s cubic-bezier(.2, .7, .3, 1), rotate .7s cubic-bezier(.2, .7, .3, 1); }
+
+@keyframes dt-respirar { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.2%) scale(1.012); } }
+@keyframes dt-salto { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14px) scale(1.04, .97); } 70% { transform: translateY(2px) scale(.98, 1.02); } 100% { transform: translateY(0) scale(1); } }
+@keyframes dt-pensar { 0%, 100% { transform: rotate(-6deg) translateY(-2px); } 50% { transform: rotate(1deg) translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dato-heroe img, .as__lanzador-dato img, .as__avatar img { transform-origin: 50% 90%; animation: dt-respirar 4.2s ease-in-out infinite; }
+  .as__lanzador-dato img { animation-delay: -1.3s; }
+  .as__avatar.as--salta img { animation: dt-salto .5s ease-out; }
+  .as--pensando .as__avatar { animation: dt-pensar 1.8s ease-in-out infinite; }
+  .as--escuchando .as__avatar { transform: rotate(2deg) translateY(-4px) scale(1.06); transition: transform .3s; }
+}
